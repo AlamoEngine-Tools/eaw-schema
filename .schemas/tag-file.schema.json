@@ -206,6 +206,8 @@
         "prerequisiteExpression", "PrerequisiteExpression",
         "referenceGroup", "ReferenceGroup",
         "variantParent", "VariantParent",
+        "presetCopy", "PresetCopy",
+        "presetFlag", "PresetFlag",
         "ownerScopedReference", "OwnerScopedReference",
         "ownerAgnosticReference", "OwnerAgnosticReference",
         "planetModePairList", "PlanetModePairList",
