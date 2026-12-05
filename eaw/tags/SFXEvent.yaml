@@ -1,12 +1,14 @@
 ﻿tags:
   - tag: Is_Preset
     type: Boolean
+    semanticType: presetFlag
     description:
       en: "If true, this is a reusable preset that other events can inherit from."
   - tag: Use_Preset
     type: NameReference
     referenceKind: xmlObject
     referenceType: SFXEvent
+    semanticType: presetCopy
     description:
       en: "Name of a preset SFXEvent whose settings are inherited by this event."
   - tag: Samples
