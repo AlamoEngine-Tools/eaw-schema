@@ -78,6 +78,10 @@ jobs:
               files:
                 - ./*/kinds.yaml
             - type: json
+              schema: ./.schemas/reference-file.schema.json
+              files:
+                - ./*/references.yaml
+            - type: json
               schema: ./.schemas/lua-files.schema.json
               files:
                 - ./lua/_files.json

@@ -163,7 +163,7 @@ After **any** YAML file change (including edits to descriptions), stage the chan
 
 It hashes the staged files and writes the result into `eaw/_index.json`, which it stages too. To have it run on every commit, make it the clone's pre-commit hook. Add or remove a file's entry in the lists of `_index.json` by hand first; the script reads the lists and does not build them.
 
-`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
+`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta -> References), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
 
 ## Style conventions
 
@@ -187,6 +187,7 @@ Every YAML file here is validated against a JSON Schema in [`.schemas/`](.schema
 | `*/meta/*.yaml` | `.schemas/metafiles-file.schema.json` |
 | `*/types.yaml` | `.schemas/types-file.schema.json` |
 | `*/kinds.yaml` | `.schemas/kind-file.schema.json` |
+| `*/references.yaml` | `.schemas/reference-file.schema.json` |
 
 This exists because the consuming C# loader is deliberately forgiving, so mistakes here are silent
 rather than loud:

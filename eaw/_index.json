@@ -199,5 +199,8 @@
   "meta": [
     "meta/metafiles.yaml"
   ],
-  "baselineHash": "7f194e9e1c8c171d37d80c2a2ea7a761f87a3aee6c8e72a42f719c5a28442a98"
+  "references": [
+    "references.yaml"
+  ],
+  "baselineHash": "3730b73107f9ebee74a8606a5efa1c58bbf39733e690ee48f2a4730021c7d205"
 }
