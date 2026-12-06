@@ -4,15 +4,16 @@ tags:
     referenceKind: workspaceFile
     referenceType: StoryParser
     multipleAllowed: true
+    caseSensitive: true
     description:
-      en: "Story thread XML file (with extension) that starts off active and responds to game events as soon as this plot set loads."
+      en: "Story thread XML file (with extension) that starts off active and responds to game events as soon as this plot set loads. Matched letter by letter, unlike the game's other tags: only an exact Active_Plot makes the plot active, and any other spelling loads it suspended."
   - tag: Suspended_Plot
     type: NameReference
     referenceKind: workspaceFile
     referenceType: StoryParser
     multipleAllowed: true
     description:
-      en: "Story thread XML file (with extension) that starts off inactive; activated by an event in a currently active plot (STORY_ELEMENT reward)."
+      en: "Story thread XML file (with extension) that starts off inactive; activated by an event in a currently active plot (STORY_ELEMENT reward). The game does not read this name: every element of a plot manifest other than Active_Plot and Lua_Script loads its file as a suspended plot."
   - tag: Lua_Script
     type: NameReference
     referenceKind: workspaceFile

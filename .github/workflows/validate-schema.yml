@@ -27,6 +27,13 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
 
+      # baselineHash must be the hash of the files as committed, which is what a release tag serves. The
+      # check hashes the blobs on Linux, so an author's line endings or a forgotten update fail here
+      # rather than in a consumer that verifies its download.
+      - name: baselineHash matches the committed files
+        shell: pwsh
+        run: ./UpdateSchemaHash.ps1 -Check
+
       - name: validate
         uses: GrantBirki/json-yaml-validate@v5
         with:
@@ -70,6 +77,10 @@ jobs:
               schema: ./.schemas/kind-file.schema.json
               files:
                 - ./*/kinds.yaml
+            - type: json
+              schema: ./.schemas/reference-file.schema.json
+              files:
+                - ./*/references.yaml
             - type: json
               schema: ./.schemas/lua-files.schema.json
               files:

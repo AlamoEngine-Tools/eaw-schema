@@ -10,6 +10,8 @@ schema/
   eaw/                Empire at War schema (complete)
     _index.json       Manifest consumed by HttpSchemaProvider; carries baselineHash
     types.yaml        Object type registry (125 types)
+    kinds.yaml        Object kinds: what makes a game object a planet, a star base, a squadron
+    references.yaml   Reference types: the story's own names (flags, event names, branches) a referenceType gives
     tags/*.yaml       125 tag files - one per KeyMapTable from DatabaseMapExport.xml
     enums/*.yaml      49 enum definition files
     hardcoded/*.yaml  3 hardcoded token lists (AbilityClass, AbilityType, BehaviorModule)
@@ -67,10 +69,10 @@ the C# side gains a new value.
 
 Consumed by `HttpSchemaProvider` when loading schema from a remote URL. Contains:
 
-- `types`, `kinds`, `tags`, `enums`, `hardcoded`, `meta` - ordered lists of relative paths for each category.
-- `baselineHash` - SHA-256 of every listed YAML file's raw bytes in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta). Used for a single-hash cache-validity check instead of re-reading every file.
+- `types`, `kinds`, `tags`, `enums`, `hardcoded`, `meta`, `references` - ordered lists of relative paths for each category.
+- `baselineHash` - SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta -> References), each file's bytes as committed: the git blobs, with LF line endings, exactly as a release tag serves them from raw.githubusercontent.com. Used for a single-hash cache-validity check instead of re-reading every file. A consumer that downloads the listed files at a tag and hashes them in that order gets the same value.
 
-The `baselineHash` field is kept up to date automatically by the repository's git pre-commit hook - you do not need to update it by hand. When you add or remove a YAML file you must update the corresponding list in `_index.json` manually before committing.
+`UpdateSchemaHash.ps1` computes `baselineHash` from the staged files and writes it into `_index.json`. Run it after staging a YAML change, or install it as the clone's pre-commit hook. The `validate-schema` workflow runs it with `-Check` on every pull request and before every release, and fails when the committed value is stale. When you add or remove a YAML file you must update the corresponding list in `_index.json` manually before committing. `.gitattributes` keeps every text file LF in every checkout.
 
 ## `types.yaml`
 
@@ -96,12 +98,21 @@ tags:
     referenceType: SFXEvent         # the target type or kind, for xmlObject and workspaceFile
     enumName: MyEnum                # required when referenceKind is enum
     multipleAllowed: true           # omit unless the tag may repeat on one object
+    caseSensitive: true             # omit unless the engine matches the name letter by letter
     notes:                          # optional, see below
       - kind: Since
         value: "1.05"
     description:
       en: "English description."
 ```
+
+### Tag name case
+
+The engine matches tag names in any letter case. Its tag tables upper-case every tag name when they are built and upper-case the element's name before each lookup, so `<Texture_Name>`, `<texture_name>` and `<TEXTURE_NAME>` are the same tag. Measured in the 2024 x64 build: all 123 tag tables go through that one lookup.
+
+`caseSensitive: true` marks the exceptions: a tag that a parser of its own compares exactly. There is one. The plot manifest's parser compares `Lua_Script` ignoring case, but `Active_Plot` letter by letter, and only an exact `Active_Plot` makes a plot active. Every other element of a plot manifest, `Suspended_Plot` or any other name, loads its file as a suspended plot.
+
+Because the engine does not distinguish the case of a name, the schema spells each name one way, in title case (`Texture_Name`, `Min_Geometry_LOD`), even where the shipped files of a type write it in lower case. A consumer can key tags by name without folding case.
 
 ### `notes`
 
@@ -247,7 +258,7 @@ What a value names. Allowed on any tag and on any slot; omitted, the value names
 
 | Value | Meaning |
 |---|---|
-| `xmlObject` | A named XML object. `referenceType` is the target type (`Faction`, `SFXEvent`) or an object kind from `kinds.yaml` (`Planet`, `Squadron`), which accepts any object of that kind |
+| `xmlObject` | A named XML object. `referenceType` is the target type (`Faction`, `SFXEvent`) or an object kind from `kinds.yaml` (`Planet`, `Squadron`), which accepts any object of that kind. On a story event or reward parameter it may also be a reference type from `references.yaml` (`StoryFlag`, `StoryEventName`): a story's own name, not an object |
 | `enum` | A value of the enum named by `enumName` |
 | `hardcodedSet` | A value of a hardcoded set from `hardcoded/` |
 | `localisationKey` | A localisation key (`TEXT_...`) |

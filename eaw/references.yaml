@@ -1,0 +1,26 @@
+# Reference types: names a referenceType gives that are neither a game object type (types.yaml) nor a
+# kind (kinds.yaml). Today these are the story's own names - flags, event names, branches, plot files,
+# notifications and AI triggers - which the story's events and rewards, and the Lua stubs, refer to.
+#
+# This file declares the names and says what each one is. It does not say which parameter defines a
+# name and which one reads it, or where a name resolves: that stays with the consumer (the language
+# server resolves story names per campaign).
+referenceTypes:
+  - name: StoryEventName
+    description:
+      en: "The name of a story event: the Name of an Event block in a plot file of the same story."
+  - name: StoryFlag
+    description:
+      en: "A story flag: a named value a story keeps. SET_FLAG creates and sets it, INCREMENT_FLAG changes it and the STORY_FLAG event compares it."
+  - name: StoryAiTrigger
+    description:
+      en: "An AI story trigger: a name the TRIGGER_AI reward sets on a faction's AI player, which Lua reads with Check_Story_Flag. Kept apart from the flags SET_FLAG creates."
+  - name: StoryPlotFile
+    description:
+      en: "A plot file: the XML file of story events a campaign or a tactical battle loads."
+  - name: StoryBranch
+    description:
+      en: "A story branch: the Branch name a story's Event blocks share. DISABLE_BRANCH and RESET_BRANCH act on every Event block of the branch."
+  - name: StoryNotification
+    description:
+      en: "A story notification: an identifier a Lua script passes to Story_Event, which a STORY_AI_NOTIFICATION event waits for."

@@ -153,37 +153,22 @@ Open `eaw/meta/metafiles.yaml` and add an entry under `metafiles:`:
 
 Choose `metaFileType` from: `fileRegistry`, `directContent`, `singleton`, `special`.
 
-## Regenerating `_index.json` and `baselineHash`
+## Regenerating `baselineHash`
 
-Run this after **any** YAML file change (including edits to descriptions):
+After **any** YAML file change (including edits to descriptions), stage the change and run:
 
 ```powershell
-$root  = "schema/eaw"
-$tags  = Get-ChildItem $root/tags  -Filter "*.yaml" | Sort-Object Name | ForEach-Object { "tags/$($_.Name)" }
-$enums = Get-ChildItem $root/enums -Filter "*.yaml" | Sort-Object Name | ForEach-Object { "enums/$($_.Name)" }
-$allRels = @($tags) + @("types.yaml") + @($enums) + @("hardcoded/BehaviorModule.yaml") + @("meta/metafiles.yaml")
-$sha = [System.Security.Cryptography.IncrementalHash]::CreateHash(
-    [System.Security.Cryptography.HashAlgorithmName]::SHA256)
-foreach ($rel in $allRels) {
-    $sha.AppendData([System.IO.File]::ReadAllBytes("$root/$rel"))
-}
-$hash = [System.Convert]::ToHexString($sha.GetHashAndReset()).ToLower()
-[ordered]@{
-    types    = @("types.yaml")
-    tags     = @($tags)
-    enums    = @($enums)
-    hardcoded = @("hardcoded/BehaviorModule.yaml")
-    meta     = @("meta/metafiles.yaml")
-    baselineHash = $hash
-} | ConvertTo-Json -Depth 3 | Set-Content $root/_index.json -Encoding utf8NoBOM
+./UpdateSchemaHash.ps1
 ```
 
-`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta). `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file.
+It hashes the staged files and writes the result into `eaw/_index.json`, which it stages too. To have it run on every commit, make it the clone's pre-commit hook. Add or remove a file's entry in the lists of `_index.json` by hand first; the script reads the lists and does not build them.
+
+`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta -> References), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
 
 ## Style conventions
 
 - **YAML indentation**: 2 spaces, no tabs.
-- **Tag names**: preserve the exact casing used in game XML (e.g. `My_Tag`, not `my_tag`).
+- **Tag names**: title case (e.g. `My_Tag`, not `my_tag`), one spelling per name across every tag file. The engine matches tag names in any case, so the game's own lower-case spellings do not carry over; see [Tag name case](README.md#tag-name-case). Mark a tag `caseSensitive: true` only where a parser of its own compares the name exactly.
 - **Type names and enum names**: PascalCase, matching the engine's `KeyMapTable` or C++ enum name.
 - **Descriptions**: plain English, one or two sentences, no trailing period required. Use present tense ("Controls the...", "Defines the...").
 - **Ordering**: entries within a `tags:` list follow the order they appear in `DatabaseMapExport.xml`. Enum `values:` follow the order they appear in the C++ source or XML file. File lists in `_index.json` are alphabetical.
@@ -202,6 +187,7 @@ Every YAML file here is validated against a JSON Schema in [`.schemas/`](.schema
 | `*/meta/*.yaml` | `.schemas/metafiles-file.schema.json` |
 | `*/types.yaml` | `.schemas/types-file.schema.json` |
 | `*/kinds.yaml` | `.schemas/kind-file.schema.json` |
+| `*/references.yaml` | `.schemas/reference-file.schema.json` |
 
 This exists because the consuming C# loader is deliberately forgiving, so mistakes here are silent
 rather than loud:
