@@ -1,2 +1,5 @@
-# bash on the release runner cannot run a script with CRLF line endings
-*.sh text eol=lf
+# Every text file is LF in the repository and in every checkout, Windows included. baselineHash covers the
+# YAML files' bytes as committed, and a consumer hashes what it downloads from a tag; a CRLF working copy
+# made the author's hash and the served files disagree. bash on the release runner cannot run a script
+# with CRLF line endings either.
+* text=auto eol=lf

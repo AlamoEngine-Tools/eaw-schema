@@ -68,9 +68,9 @@ the C# side gains a new value.
 Consumed by `HttpSchemaProvider` when loading schema from a remote URL. Contains:
 
 - `types`, `kinds`, `tags`, `enums`, `hardcoded`, `meta` - ordered lists of relative paths for each category.
-- `baselineHash` - SHA-256 of every listed YAML file's raw bytes in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta). Used for a single-hash cache-validity check instead of re-reading every file.
+- `baselineHash` - SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta), each file's bytes as committed: the git blobs, with LF line endings, exactly as a release tag serves them from raw.githubusercontent.com. Used for a single-hash cache-validity check instead of re-reading every file. A consumer that downloads the listed files at a tag and hashes them in that order gets the same value.
 
-The `baselineHash` field is kept up to date automatically by the repository's git pre-commit hook - you do not need to update it by hand. When you add or remove a YAML file you must update the corresponding list in `_index.json` manually before committing.
+`UpdateSchemaHash.ps1` computes `baselineHash` from the staged files and writes it into `_index.json`. Run it after staging a YAML change, or install it as the clone's pre-commit hook. The `validate-schema` workflow runs it with `-Check` on every pull request and before every release, and fails when the committed value is stale. When you add or remove a YAML file you must update the corresponding list in `_index.json` manually before committing. `.gitattributes` keeps every text file LF in every checkout.
 
 ## `types.yaml`
 

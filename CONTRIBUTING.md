@@ -153,32 +153,17 @@ Open `eaw/meta/metafiles.yaml` and add an entry under `metafiles:`:
 
 Choose `metaFileType` from: `fileRegistry`, `directContent`, `singleton`, `special`.
 
-## Regenerating `_index.json` and `baselineHash`
+## Regenerating `baselineHash`
 
-Run this after **any** YAML file change (including edits to descriptions):
+After **any** YAML file change (including edits to descriptions), stage the change and run:
 
 ```powershell
-$root  = "schema/eaw"
-$tags  = Get-ChildItem $root/tags  -Filter "*.yaml" | Sort-Object Name | ForEach-Object { "tags/$($_.Name)" }
-$enums = Get-ChildItem $root/enums -Filter "*.yaml" | Sort-Object Name | ForEach-Object { "enums/$($_.Name)" }
-$allRels = @($tags) + @("types.yaml") + @($enums) + @("hardcoded/BehaviorModule.yaml") + @("meta/metafiles.yaml")
-$sha = [System.Security.Cryptography.IncrementalHash]::CreateHash(
-    [System.Security.Cryptography.HashAlgorithmName]::SHA256)
-foreach ($rel in $allRels) {
-    $sha.AppendData([System.IO.File]::ReadAllBytes("$root/$rel"))
-}
-$hash = [System.Convert]::ToHexString($sha.GetHashAndReset()).ToLower()
-[ordered]@{
-    types    = @("types.yaml")
-    tags     = @($tags)
-    enums    = @($enums)
-    hardcoded = @("hardcoded/BehaviorModule.yaml")
-    meta     = @("meta/metafiles.yaml")
-    baselineHash = $hash
-} | ConvertTo-Json -Depth 3 | Set-Content $root/_index.json -Encoding utf8NoBOM
+./UpdateSchemaHash.ps1
 ```
 
-`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta). `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file.
+It hashes the staged files and writes the result into `eaw/_index.json`, which it stages too. To have it run on every commit, make it the clone's pre-commit hook. Add or remove a file's entry in the lists of `_index.json` by hand first; the script reads the lists and does not build them.
+
+`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
 
 ## Style conventions
 
