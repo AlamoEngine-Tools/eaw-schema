@@ -98,12 +98,21 @@ tags:
     referenceType: SFXEvent         # the target type or kind, for xmlObject and workspaceFile
     enumName: MyEnum                # required when referenceKind is enum
     multipleAllowed: true           # omit unless the tag may repeat on one object
+    caseSensitive: true             # omit unless the engine matches the name letter by letter
     notes:                          # optional, see below
       - kind: Since
         value: "1.05"
     description:
       en: "English description."
 ```
+
+### Tag name case
+
+The engine matches tag names in any letter case. Its tag tables upper-case every tag name when they are built and upper-case the element's name before each lookup, so `<Texture_Name>`, `<texture_name>` and `<TEXTURE_NAME>` are the same tag. Measured in the 2024 x64 build: all 123 tag tables go through that one lookup.
+
+`caseSensitive: true` marks the exceptions: a tag that a parser of its own compares exactly. There is one. The plot manifest's parser compares `Lua_Script` ignoring case, but `Active_Plot` letter by letter, and only an exact `Active_Plot` makes a plot active. Every other element of a plot manifest, `Suspended_Plot` or any other name, loads its file as a suspended plot.
+
+Because the engine does not distinguish the case of a name, the schema spells each name one way, in title case (`Texture_Name`, `Min_Geometry_LOD`), even where the shipped files of a type write it in lower case. A consumer can key tags by name without folding case.
 
 ### `notes`
 

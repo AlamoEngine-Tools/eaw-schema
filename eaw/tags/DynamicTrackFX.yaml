@@ -1,22 +1,22 @@
 ﻿tags:
-  - tag: texture_name
+  - tag: Texture_Name
     type: NameReference
     referenceKind: textureFile
-  - tag: width
+  - tag: Width
     type: Float
-  - tag: opacity
+  - tag: Opacity
     type: Float
-  - tag: segment_length
+  - tag: Segment_Length
     type: Float
   - tag: Render_Mode
     type: NameReference
     referenceKind: enum
     enumName: RenderMode
-  - tag: fade_begin_distance
+  - tag: Fade_Begin_Distance
     type: Float
-  - tag: fade_end_distance
+  - tag: Fade_End_Distance
     type: Float
-  - tag: fade_distance_per_second
+  - tag: Fade_Distance_Per_Second
     type: Float
-  - tag: min_geometry_lod
+  - tag: Min_Geometry_LOD
     type: Float

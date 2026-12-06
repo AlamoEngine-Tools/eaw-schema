@@ -168,7 +168,7 @@ It hashes the staged files and writes the result into `eaw/_index.json`, which i
 ## Style conventions
 
 - **YAML indentation**: 2 spaces, no tabs.
-- **Tag names**: preserve the exact casing used in game XML (e.g. `My_Tag`, not `my_tag`).
+- **Tag names**: title case (e.g. `My_Tag`, not `my_tag`), one spelling per name across every tag file. The engine matches tag names in any case, so the game's own lower-case spellings do not carry over; see [Tag name case](README.md#tag-name-case). Mark a tag `caseSensitive: true` only where a parser of its own compares the name exactly.
 - **Type names and enum names**: PascalCase, matching the engine's `KeyMapTable` or C++ enum name.
 - **Descriptions**: plain English, one or two sentences, no trailing period required. Use present tense ("Controls the...", "Defines the...").
 - **Ordering**: entries within a `tags:` list follow the order they appear in `DatabaseMapExport.xml`. Enum `values:` follow the order they appear in the C++ source or XML file. File lists in `_index.json` are alphabetical.

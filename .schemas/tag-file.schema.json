@@ -90,6 +90,10 @@
           "description": "True when the element may legitimately appear more than once on one object. Also selects append-vs-union semantics for variantMode: merge.",
           "type": "boolean"
         },
+        "caseSensitive": {
+          "description": "True when the engine matches this tag's name letter by letter. Every other tag matches in any case: the engine's tag tables upper-case the name before they look it up. Only a tag a parser of its own compares exactly is case-sensitive - Active_Plot in a plot manifest.",
+          "type": "boolean"
+        },
         "variantMode": { "$ref": "#/$defs/variantMode" },
         "repeatMode": {
           "description": "What a second occurrence of this tag does outside the variant overlay - repeated inside one object, or parsed again into the same object as a second targeting set of one name is. add for a list field, whose entries the game appends; replace (the default) for a single value. Follows the engine's field code.",
