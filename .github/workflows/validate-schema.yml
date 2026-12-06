@@ -62,10 +62,6 @@ jobs:
               files:
                 - ./*/enums/*.yaml
             - type: json
-              schema: ./.schemas/hardcoded-set-file.schema.json
-              files:
-                - ./*/hardcoded/*.yaml
-            - type: json
               schema: ./.schemas/metafiles-file.schema.json
               files:
                 - ./*/meta/*.yaml

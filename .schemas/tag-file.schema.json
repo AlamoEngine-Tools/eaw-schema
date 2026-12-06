@@ -182,7 +182,7 @@
       }
     },
     "referenceKind": {
-      "description": "ReferenceKind member. Two notes on what is accepted here. First, 'unknown' is not an enum member - the parser falls back to None - but it is used ~80 times across the repo as a deliberate 'not yet classified' marker. Second, the parser matches case-insensitively and the repo genuinely mixes casing (xmlObject/XmlObject, HardcodedSet/hardcodedSet), so both forms are listed rather than forcing a repo-wide reformat. The point is to reject names that are simply wrong, not to enforce a house style.",
+      "description": "ReferenceKind member. Two notes on what is accepted here. First, 'unknown' is not an enum member - the parser falls back to None - but it is used ~80 times across the repo as a deliberate 'not yet classified' marker. Second, the parser matches case-insensitively and the repo genuinely mixes casing (xmlObject/XmlObject), so both forms are listed rather than forcing a repo-wide reformat. The point is to reject names that are simply wrong, not to enforce a house style.",
       "enum": [
         "none", "None",
         "xmlObject", "XmlObject",
@@ -194,7 +194,6 @@
         "boneName", "BoneName",
         "localisationKey", "LocalisationKey",
         "enum", "Enum",
-        "hardcodedSet", "HardcodedSet",
         "unknown", "Unknown"
       ]
     },

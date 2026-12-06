@@ -1,8 +1,8 @@
 tags:
   - tag: Type
     type: NameReference
-    referenceKind: hardcodedSet
-    referenceType: AbilityType
+    referenceKind: enum
+    enumName: AbilityType
     description:
       en: "Ability behaviour type this activation record maps to (e.g. HUNT, DEFEND, FORCE_CLOAK). Must match the Type field of the corresponding SpecialAbilityData entry."
   - tag: GUI_Activated_Ability_Name

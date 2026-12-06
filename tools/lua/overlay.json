@@ -2,7 +2,7 @@
   "$comment": "Curated annotations merged over tools/lua/api.measured.d.lua by tools/lua/generate.js. Keys are function names (Class.Method for wrapper methods); params are 1-based positions in the MEASURED signature.",
   "aliases": {
     "AbilityType": {
-      "file": "hardcoded/AbilityType.yaml",
+      "file": "enums/AbilityType.yaml",
       "description": "Engine ability type identifiers, as SpecialAbilityData names them"
     },
     "AnimationType": {

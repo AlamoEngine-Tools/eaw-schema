@@ -13,8 +13,7 @@ schema/
     kinds.yaml        Object kinds: what makes a game object a planet, a star base, a squadron
     references.yaml   Reference types: the story's own names (flags, event names, branches) a referenceType gives
     tags/*.yaml       125 tag files - one per KeyMapTable from DatabaseMapExport.xml
-    enums/*.yaml      49 enum definition files
-    hardcoded/*.yaml  3 hardcoded token lists (AbilityClass, AbilityType, BehaviorModule)
+    enums/*.yaml      57 enum definition files
     meta/
       metafiles.yaml  Metafile type mappings (file registries, singletons, etc.)
   foc/                Forces of Corruption schema (work in progress - extends eaw)
@@ -45,10 +44,10 @@ Servers read the newest release, so changes accumulate on `main` between release
 
 ## Coverage
 
-| Game | Tags | Enums | Hardcoded | Meta | Status |
-|---|---|---|---|---|--|
-| Empire at War (`eaw`) | 125 | 49 | 3 | 1 | Work in progress |
-| Forces of Corruption (`foc`) | - | - | - | - | Work in progress |
+| Game | Tags | Enums | Meta | Status |
+|---|---|---|---|--|
+| Empire at War (`eaw`) | 125 | 57 | 1 | Work in progress |
+| Forces of Corruption (`foc`) | - | - | - | Work in progress |
 
 FoC inherits all EaW definitions at runtime. The `foc/` directory will carry only overrides and additions that differ from the base game.
 
@@ -69,8 +68,8 @@ the C# side gains a new value.
 
 Consumed by `HttpSchemaProvider` when loading schema from a remote URL. Contains:
 
-- `types`, `kinds`, `tags`, `enums`, `hardcoded`, `meta`, `references` - ordered lists of relative paths for each category.
-- `baselineHash` - SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta -> References), each file's bytes as committed: the git blobs, with LF line endings, exactly as a release tag serves them from raw.githubusercontent.com. Used for a single-hash cache-validity check instead of re-reading every file. A consumer that downloads the listed files at a tag and hashes them in that order gets the same value.
+- `types`, `kinds`, `tags`, `enums`, `meta`, `references` - ordered lists of relative paths for each category.
+- `baselineHash` - SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Meta -> References), each file's bytes as committed: the git blobs, with LF line endings, exactly as a release tag serves them from raw.githubusercontent.com. Used for a single-hash cache-validity check instead of re-reading every file. A consumer that downloads the listed files at a tag and hashes them in that order gets the same value.
 
 `UpdateSchemaHash.ps1` computes `baselineHash` from the staged files and writes it into `_index.json`. Run it after staging a YAML change, or install it as the clone's pre-commit hook. The `validate-schema` workflow runs it with `-Check` on every pull request and before every release, and fails when the committed value is stale. When you add or remove a YAML file you must update the corresponding list in `_index.json` manually before committing. `.gitattributes` keeps every text file LF in every checkout.
 
@@ -97,6 +96,7 @@ tags:
     referenceKind: xmlObject        # omit when the value names nothing
     referenceType: SFXEvent         # the target type or kind, for xmlObject and workspaceFile
     enumName: MyEnum                # required when referenceKind is enum
+    valueGroup: Locomotor           # with enumName: only the members in this group, or in none
     multipleAllowed: true           # omit unless the tag may repeat on one object
     caseSensitive: true             # omit unless the engine matches the name letter by letter
     notes:                          # optional, see below
@@ -259,8 +259,7 @@ What a value names. Allowed on any tag and on any slot; omitted, the value names
 | Value | Meaning |
 |---|---|
 | `xmlObject` | A named XML object. `referenceType` is the target type (`Faction`, `SFXEvent`) or an object kind from `kinds.yaml` (`Planet`, `Squadron`), which accepts any object of that kind. On a story event or reward parameter it may also be a reference type from `references.yaml` (`StoryFlag`, `StoryEventName`): a story's own name, not an object |
-| `enum` | A value of the enum named by `enumName` |
-| `hardcodedSet` | A value of a hardcoded set from `hardcoded/` |
+| `enum` | A value of the enum named by `enumName`. On a tag whose value is a list, such as `TypeReferenceList`, each token |
 | `localisationKey` | A localisation key (`TEXT_...`) |
 | `modelFile` | An `.alo` model file |
 | `textureFile` | A `.tga` or `.dds` texture; either satisfies a name with the other extension |
@@ -290,6 +289,8 @@ values:
     notes:
       en: "Additional usage notes or caveats."
 ```
+
+The names the engine compiles in and a tag reads as a list are schema-fixed enums too: `BehaviorModule` (the `Behavior` tags and the locomotor names), `AbilityType` (the `Type` of an ability) and `AbilityClass`. A value's optional `groups` lists the value groups it belongs to; a tag with `valueGroup` accepts only the values in that group or in none, as `Primary_Locomotor_Name` accepts only locomotors. Until schema 3.0.0 these three were hardcoded sets, in a `hardcoded/` directory with a reference kind of their own, `hardcodedSet`; both are gone.
 
 ### Dynamic XML enums
 
@@ -335,14 +336,6 @@ values:
 Value fields beside `name`: `label.en`, the display name of the type in one to four words, with a capital first and no full stop; `description.en`, the sentence.
 
 Parameter fields: `position` (0-based), `type` (any tag `type` value), `referenceType`, `enumName`, `optional` (default `false`), `label.en` (the slot's name in one to three words), `description.en`.
-
-## Hardcoded files (`hardcoded/*.yaml`)
-
-The `hardcoded/` directory holds enum-like token lists that the engine recognises as comma-separated flags inside specific XML tags. Currently contains one file:
-
-**`BehaviorModule.yaml`** - behaviour-module flags used by the `Behavior`, `GalacticBehavior`, `LandBehavior`, `SpaceBehavior`, and `DeployedBehavior` tags.
-
-Format is identical to a schema-fixed enum, with `name`, optional `description.en`, and optional `notes.en` per value.
 
 ## Metafile definitions (`meta/metafiles.yaml`)
 
