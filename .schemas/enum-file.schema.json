@@ -99,7 +99,7 @@
       "required": ["name"],
       "properties": {
         "name": {
-          "description": "Member name. UPPER_SNAKE_CASE for schemaFixed enums (including those that omit `kind`, which default to it) - one house style for the whole engine-fixed vocabulary, decided 2026-09-12. It is presentation only: every comparison against these sets is case-insensitive, so the shipped data's own mixed-case spellings (Laser, Standard, infantry) all still validate. dynamicXml and gameConstants enums are exempt, because their members ARE the data's spellings rather than an engine vocabulary.",
+          "description": "Member name. UPPER_SNAKE_CASE for schemaFixed enums (including those that omit `kind`, which default to it) - one house style for the whole engine-fixed vocabulary, decided 2026-09-12. It is presentation only: every comparison against these sets is case-insensitive, so the shipped data's own mixed-case spellings (Laser, Standard, infantry) all still validate. dynamicXml and gameConstants enums are exempt, because their members ARE the data's spellings rather than an engine vocabulary. So is AbilityClass, whose members are the element names an ability is written as.",
           "type": "string",
           "minLength": 1
         },
@@ -139,7 +139,7 @@
         "referenceKind": {
           "enum": [
             "none", "xmlObject", "modelFile", "textureFile", "audioFile", "mapFile",
-            "boneName", "localisationKey", "enum", "HardcodedSet", "unknown"
+            "boneName", "localisationKey", "enum", "unknown"
           ]
         },
         "referenceType": { "type": "string", "minLength": 1 },

@@ -8,7 +8,7 @@ This guide explains how to add or improve schema definitions. The schema is pure
 |---|---|
 | A tag is missing or has the wrong type | Edit the relevant `tags/*.yaml` file |
 | An enum value is missing or misdescribed | Edit the relevant `enums/*.yaml` file |
-| A `BehaviorModule` token is missing | Edit `hardcoded/BehaviorModule.yaml` |
+| A `BehaviorModule` token is missing | Edit `enums/BehaviorModule.yaml` |
 | A new object type is needed | Add an entry to `types.yaml` |
 | A new registry file should be recognised | Add an entry to `meta/metafiles.yaml` |
 
@@ -163,7 +163,7 @@ After **any** YAML file change (including edits to descriptions), stage the chan
 
 It hashes the staged files and writes the result into `eaw/_index.json`, which it stages too. To have it run on every commit, make it the clone's pre-commit hook. Add or remove a file's entry in the lists of `_index.json` by hand first; the script reads the lists and does not build them.
 
-`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Hardcoded -> Meta -> References), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
+`baselineHash` is a SHA-256 over every listed YAML file in manifest order (Tags -> Types -> Kinds -> Enums -> Meta -> References), each file's bytes as committed - the git blobs, LF, as a release tag serves them. `HttpSchemaProvider` uses it to validate its cached copy without re-downloading every file. The `validate-schema` workflow runs `./UpdateSchemaHash.ps1 -Check` and fails when the committed value is stale.
 
 ## Style conventions
 
@@ -183,7 +183,6 @@ Every YAML file here is validated against a JSON Schema in [`.schemas/`](.schema
 | ----- | ------ |
 | `*/tags/*.yaml` | `.schemas/tag-file.schema.json` |
 | `*/enums/*.yaml` | `.schemas/enum-file.schema.json` |
-| `*/hardcoded/*.yaml` | `.schemas/hardcoded-set-file.schema.json` |
 | `*/meta/*.yaml` | `.schemas/metafiles-file.schema.json` |
 | `*/types.yaml` | `.schemas/types-file.schema.json` |
 | `*/kinds.yaml` | `.schemas/kind-file.schema.json` |
