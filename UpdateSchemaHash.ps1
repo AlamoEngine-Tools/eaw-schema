@@ -25,8 +25,8 @@ if (-not $index.schemaVersion) {
     throw "schemaVersion missing from $indexPath - add it before running this script."
 }
 
-$allRels = @($index.tags) + @($index.types) + @($index.kinds) + @($index.enums) + @($index.hardcoded) +
-    @($index.meta) + @($index.references)
+$allRels = @($index.tags) + @($index.types) + @($index.kinds) + @($index.enums) + @($index.meta) +
+    @($index.references)
 
 # A file's bytes as staged: `git cat-file blob :<path>`, read raw so no line ending is translated.
 function Get-StagedBytes([string]$rel) {
@@ -72,7 +72,6 @@ $json = [ordered]@{
     kinds         = @($index.kinds)
     tags          = $index.tags
     enums         = $index.enums
-    hardcoded     = $index.hardcoded
     meta          = $index.meta
     references    = @($index.references)
     baselineHash  = $hash

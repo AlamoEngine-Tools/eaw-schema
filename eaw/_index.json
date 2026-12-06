@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.3.1",
+  "schemaVersion": "3.0.0",
   "types": [
     "types.yaml"
   ],
@@ -136,8 +136,10 @@
     "tags/WeatherproofAbility.yaml"
   ],
   "enums": [
+    "enums/AbilityClass.yaml",
     "enums/AbilityFlagType.yaml",
     "enums/AbilityMultiplierType.yaml",
+    "enums/AbilityType.yaml",
     "enums/ActionRelevanceType.yaml",
     "enums/AIGoalApplicationTarget.yaml",
     "enums/AIGoalCategoryType.yaml",
@@ -146,6 +148,7 @@
     "enums/ArmorType.yaml",
     "enums/AutoresolveExclusionMode.yaml",
     "enums/BattleResultType.yaml",
+    "enums/BehaviorModule.yaml",
     "enums/CollisionClassType.yaml",
     "enums/ContainerArrangement.yaml",
     "enums/CorruptionMissionType.yaml",
@@ -191,16 +194,11 @@
     "enums/TacticalProductionQueue.yaml",
     "enums/TerrainType.yaml"
   ],
-  "hardcoded": [
-    "hardcoded/AbilityClass.yaml",
-    "hardcoded/AbilityType.yaml",
-    "hardcoded/BehaviorModule.yaml"
-  ],
   "meta": [
     "meta/metafiles.yaml"
   ],
   "references": [
     "references.yaml"
   ],
-  "baselineHash": "242e0d319268b84b4383da886356791f7b582ebd83c4139b223a7eca6bc28ee1"
+  "baselineHash": "2fc4ad7f89395c4294765a6c638f0943f33ecf21a4b50033eed7da3c988417f2"
 }

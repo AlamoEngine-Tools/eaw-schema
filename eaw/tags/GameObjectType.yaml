@@ -402,32 +402,32 @@
       en: "Positional offset for the name label displayed above the unit."
   - tag: Behavior
     type: TypeReferenceList
-    referenceKind: HardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     description:
       en: "List of behaviour modules that define how this unit acts."
   - tag: GalacticBehavior
     type: TypeReferenceList
-    referenceKind: HardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     description:
       en: "Behaviour modules active on the galactic map."
   - tag: LandBehavior
     type: TypeReferenceList
-    referenceKind: HardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     description:
       en: "Behaviour modules active in land battles."
   - tag: SpaceBehavior
     type: TypeReferenceList
-    referenceKind: HardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     description:
       en: "Behaviour modules active in space battles."
   - tag: DeployedBehavior
     type: TypeReferenceList
-    referenceKind: HardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     description:
       en: "Behaviour modules active when this unit is deployed."
   - tag: Company_Transport_Unit
@@ -2544,13 +2544,13 @@
     referenceType: SFXEvent
   - tag: Primary_Locomotor_Name
     type: NameReference
-    referenceKind: hardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     valueGroup: Locomotor
   - tag: Secondary_Locomotor_Name
     type: NameReference
-    referenceKind: hardcodedSet
-    referenceType: BehaviorModule
+    referenceKind: enum
+    enumName: BehaviorModule
     valueGroup: Locomotor
   - tag: Reinforcement_Enabling_Radius
     type: Float
