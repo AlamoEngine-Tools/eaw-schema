@@ -1304,7 +1304,9 @@
     referenceType: GameObjectType
   - tag: Tech_Level_Icon_Name
     type: NameReference
-    referenceKind: textureFile
+    referenceKind: unknown
+    description:
+      en: "A prefix of icon names, not a whole texture name. The shipped factions write i_button_r_tech_upgrade_ and i_button_e_tech_upgrade_."
   - tag: Automatic_Planetary_Corruption_Upgrade_Type
     type: GameObjectTypeReferenceList
     repeatMode: add
@@ -1319,4 +1321,6 @@
       en: "Icon displayed where the `Team_XX_Space_Station` marker is in the map preview image."
   - tag: Alternate_Icon_Prefix
     type: NameReference
-    referenceKind: textureFile
+    referenceKind: unknown
+    description:
+      en: "A prefix of icon names, not a whole texture name. The shipped factions write e_, r_ and u_."
