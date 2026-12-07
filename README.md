@@ -261,8 +261,8 @@ What a value names. Allowed on any tag and on any slot; omitted, the value names
 | `xmlObject` | A named XML object. `referenceType` is the target type (`Faction`, `SFXEvent`) or an object kind from `kinds.yaml` (`Planet`, `Squadron`), which accepts any object of that kind. On a story event or reward parameter it may also be a reference type from `references.yaml` (`StoryFlag`, `StoryEventName`): a story's own name, not an object |
 | `enum` | A value of the enum named by `enumName`. On a tag whose value is a list, such as `TypeReferenceList`, each token |
 | `localisationKey` | A localisation key (`TEXT_...`) |
-| `modelFile` | An `.alo` model file |
-| `textureFile` | A `.tga` or `.dds` texture; either satisfies a name with the other extension |
+| `modelFile` | An `.alo` model file. The game opens the name as written, then its stem as an `.alo` |
+| `textureFile` | A `.dds`, `.tga` or `.png` texture. The game opens the name as written, then its stem as a `.dds` |
 | `audioFile` | An audio sample file (`.wav`, `.mp3`) |
 | `mapFile` | A tactical map file (`.ted`) |
 | `boneName` | A bone of the object's model |
