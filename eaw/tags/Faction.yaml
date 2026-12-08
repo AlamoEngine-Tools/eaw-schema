@@ -1122,10 +1122,10 @@
     referenceKind: xmlObject
     referenceType: SFXEvent
   - tag: SFXEvent_Weather_Begin
-    type: Type37
+    type: SfxEventPerWeatherMap
     multipleAllowed: true
   - tag: SFXEvent_Weather_End
-    type: Type37
+    type: SfxEventPerWeatherMap
     multipleAllowed: true
   - tag: SFXEvent_Bombing_Run_Available
     type: SFXEventReference
