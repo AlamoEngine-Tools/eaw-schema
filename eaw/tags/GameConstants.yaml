@@ -1067,7 +1067,7 @@
     type: TypeReferenceList
     referenceKind: unknown
     description:
-      en: "Recordings, not tactical maps. The shipped value is Front_end_demo_attract.rec."
+      en: "Recordings in .rec files. The shipped value is Front_end_demo_attract.rec."
   - tag: Demo_Attract_Start_Timeout_Seconds
     type: Int
   - tag: Demo_Attract_Map_Cycle_Delay_Seconds

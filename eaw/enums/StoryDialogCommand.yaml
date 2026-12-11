@@ -1,6 +1,6 @@
 name: StoryDialogCommand
 description:
-  en: "Commands of the story-dialog .txt script format: chaptered text and media shown in the story dialog box, referenced from StoryParser events through Story_Dialog and Story_Chapter. The game reads a script as one stream of words, split at space, tab, CR, LF and ']', not line by line. A chapter starts with the word [CHAPTER and its number. A command takes the words after it as its arguments, wherever they stand. A word starting with '#' where a command is expected starts a comment to the end of its line. Commands match in any letter case. A word that is no command makes the game drop the whole script."
+  en: "Commands of the story-dialog .txt script format: chaptered text and media shown in the story dialog box, referenced from StoryParser events through Story_Dialog and Story_Chapter. The game reads a script as one stream of words, split at space, tab, CR, LF, and ']'. A line break only separates words. A chapter starts with the word [CHAPTER and its number. A command takes the words after it as its arguments, wherever they stand. A word starting with '#' where a command is expected starts a comment to the end of its line. Commands match in any letter case. A word that is no command makes the game drop the whole script."
 values:
   - name: SFX
     description:
@@ -67,7 +67,7 @@ values:
       - position: 0
         type: NameReference
         description:
-          en: "Image file name including extension (e.g. Mon_Mothma.tga)."
+          en: "Image file name including extension, such as Mon_Mothma.tga."
   - name: TEXT
     description:
       en: "Adds a line of text to the dialog box, in the current text colour."

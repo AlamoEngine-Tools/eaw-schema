@@ -1306,7 +1306,7 @@
     type: NameReference
     referenceKind: unknown
     description:
-      en: "A prefix of icon names, not a whole texture name. The shipped factions write i_button_r_tech_upgrade_ and i_button_e_tech_upgrade_."
+      en: "A prefix of icon names. The shipped factions write i_button_r_tech_upgrade_ and i_button_e_tech_upgrade_."
   - tag: Automatic_Planetary_Corruption_Upgrade_Type
     type: GameObjectTypeReferenceList
     repeatMode: add
@@ -1323,4 +1323,4 @@
     type: NameReference
     referenceKind: unknown
     description:
-      en: "A prefix of icon names, not a whole texture name. The shipped factions write e_, r_ and u_."
+      en: "A prefix of icon names. The shipped factions write e_, r_, and u_."

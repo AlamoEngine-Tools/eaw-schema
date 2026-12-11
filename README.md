@@ -230,14 +230,14 @@ Every value the `type` field accepts. The parser matches them ignoring case. A t
 | `SfxPercentage` | Integer percentage 0-100, for volume and probability |
 | `SfxCount` | Play count or concurrent instances; -1 is unlimited |
 | `Audio3dProviderName` | Quoted 3D audio provider name |
-| `WeatherSfxEventLoop` | Weather, a number and an SFX event, one sound per value; fewer than three items add nothing |
-| `WeatherSfxEventIntermittent` | Weather, a number, an SFX event and two more numbers; fewer than five items add nothing |
-| `AmbientSfxEventIntermittent` | A name, an SFX event and two numbers; fewer than four items add nothing |
-| `SfxEventPerWeatherMap` | Weather and an SFX event, one event per weather; a weather name in another case stores nothing |
+| `WeatherSfxEventLoop` | Weather, a number, and an SFX event, one sound per value; fewer than three items add nothing |
+| `WeatherSfxEventIntermittent` | Weather, a number, an SFX event, and two more numbers; fewer than five items add nothing |
+| `AmbientSfxEventIntermittent` | A name, an SFX event, and two numbers; fewer than four items add nothing |
+| `SfxEventPerWeatherMap` | Weather and an SFX event, one event per weather; a weather name in another letter case stores nothing |
 
 **Unused**
 
-`NormalizedDouble`, `StringList`, `IntVector`, `QuadraticCurve`, `FloatPairList`, `Ignored`, `Type44` and `AbilityType` are accepted but no shipped tag uses them. The game reads and drops an `Ignored` value, and has no reader for `Type44`.
+`NormalizedDouble`, `StringList`, `IntVector`, `QuadraticCurve`, `FloatPairList`, `Ignored`, `Type44`, and `AbilityType` are accepted but no shipped tag uses them. The game reads and drops an `Ignored` value, and has no reader for `Type44`.
 
 ### `slots`
 
@@ -267,7 +267,7 @@ What a value names. Allowed on any tag and on any slot; omitted, the value names
 | `enum` | A value of the enum named by `enumName`. On a tag whose value is a list, such as `TypeReferenceList`, each token |
 | `localisationKey` | A localisation key (`TEXT_...`) |
 | `modelFile` | An `.alo` model file. The game opens the name as written, then its stem as an `.alo` |
-| `textureFile` | A `.dds`, `.tga` or `.png` texture. The game opens the name as written, then its stem as a `.dds` |
+| `textureFile` | A `.dds`, `.tga`, or `.png` texture. The game opens the name as written, then its stem as a `.dds` |
 | `audioFile` | An audio sample file (`.wav`, `.mp3`) |
 | `mapFile` | A tactical map file (`.ted`) |
 | `boneName` | A bone of the object's model |
