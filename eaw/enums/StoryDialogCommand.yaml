@@ -1,19 +1,100 @@
 name: StoryDialogCommand
 description:
-  en: "Commands of the story-dialog .txt script format: chaptered text/media playlists shown in the story dialog box, referenced from StoryParser events via Story_Dialog/Story_Chapter. One command per line inside a [CHAPTER n] section; '#' starts a comment line."
+  en: "Commands of the story-dialog .txt script format: chaptered text and media shown in the story dialog box, referenced from StoryParser events through Story_Dialog and Story_Chapter. The game reads a script as one stream of words, split at space, tab, CR, LF, and ']'. A line break only separates words. A chapter starts with the word [CHAPTER and its number. A command takes the words after it as its arguments, wherever they stand. A word starting with '#' where a command is expected starts a comment to the end of its line. Commands match in any letter case. A word that is no command makes the game drop the whole script."
 values:
+  - name: SFX
+    description:
+      en: "Plays a sound effect. A name the game does not find plays nothing."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: xmlObject
+        referenceType: SFXEvent
+        description:
+          en: "Sound event name."
+  - name: MUSIC
+    description:
+      en: "Plays a music event. A name the game does not find plays nothing."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: xmlObject
+        referenceType: MusicEvent
+        description:
+          en: "Music event name."
+  - name: DIALOG
+    description:
+      en: "Stops every queued or playing speech and queues a speech event. The script does not wait for it."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: xmlObject
+        referenceType: SpeechEvent
+        description:
+          en: "Speech event name."
+  - name: MOVIE
+    description:
+      en: "Plays a movie in the dialog box's image area, looping (inferred). A name the game does not find plays nothing."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: xmlObject
+        referenceType: BinkMovie
+        description:
+          en: "Movie name from Movies.xml."
+  - name: MOVIE_ONCE
+    description:
+      en: "Plays a movie in the dialog box's image area. A name the game does not find plays nothing."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: xmlObject
+        referenceType: BinkMovie
+        description:
+          en: "Movie name from Movies.xml."
+  - name: ANIM
+    description:
+      en: "Plays the first animation of the model LOADCINEMATIC loaded, looping, and shows the model. Without a loaded model it does nothing."
+    params:
+      - position: 0
+        type: Int
+        description:
+          en: "A value the game stores on the animation, lowest byte only. What it sets is not measured."
+  - name: IMAGE
+    description:
+      en: "Shows an image in the dialog box's image area."
+    params:
+      - position: 0
+        type: NameReference
+        description:
+          en: "Image file name including extension, such as Mon_Mothma.tga."
   - name: TEXT
     description:
-      en: "Shows a line of text in the dialog box."
+      en: "Adds a line of text to the dialog box, in the current text colour."
     params:
       - position: 0
         type: NameReference
         referenceKind: localisationKey
         description:
           en: "Localisation key of the text to show."
+  - name: EXTRA_TEXT
+    description:
+      en: "Adds the extra lines the game handed to the dialog box when it opened."
+  - name: TITLE
+    description:
+      en: "Text shown in the window bar of the dialog box (usually 'incoming transmission')."
+    params:
+      - position: 0
+        type: NameReference
+        referenceKind: localisationKey
+        description:
+          en: "Localisation key of the title text."
+  - name: CLEARTEXT
+    description:
+      en: "Clears the dialog box's text (inferred)."
   - name: TEXTCOLOR
     description:
-      en: "Colors the next TEXT line (RGBA, 0-255 each)."
+      en: "Sets the colour of the TEXT and NEWLINE lines after it. The game keeps the lowest byte of each value. The fourth value is read whenever any word follows, so it is optional only at the end of the file."
     params:
       - position: 0
         type: UInt
@@ -29,122 +110,55 @@ values:
           en: "Blue (0-255)."
       - position: 3
         type: UInt
+        optional: true
         description:
           en: "Alpha (0-255)."
-  - name: TITLE
-    description:
-      en: "Text shown in the window bar of the dialog box (usually 'incoming transmission')."
-    params:
-      - position: 0
-        type: NameReference
-        referenceKind: localisationKey
-        description:
-          en: "Localisation key of the title text."
-  - name: DIALOG
-    description:
-      en: "Plays a dialog speech file."
-    params:
-      - position: 0
-        type: NameReference
-        referenceKind: xmlObject
-        referenceType: SpeechEvent
-        description:
-          en: "Speech event name."
-  - name: MOVIE
-    description:
-      en: "Plays a looping movie in the radar map window."
-    params:
-      - position: 0
-        type: NameReference
-        referenceKind: xmlObject
-        referenceType: BinkMovie
-        description:
-          en: "Movie name from Movies.xml."
-  - name: MOVIE_ONCE
-    description:
-      en: "Plays a movie once in the radar map window."
-    params:
-      - position: 0
-        type: NameReference
-        referenceKind: xmlObject
-        referenceType: BinkMovie
-        description:
-          en: "Movie name from Movies.xml."
-  - name: SFX
-    description:
-      en: "Plays a sound effect."
-    params:
-      - position: 0
-        type: NameReference
-        referenceKind: xmlObject
-        referenceType: SFXEvent
-        description:
-          en: "Sound event name."
-  - name: WAIT
-    description:
-      en: "Waits for the specified amount of time before the next command."
-    params:
-      - position: 0
-        type: UInt
-        description:
-          en: "Wait duration in ticks."
-  - name: WAIT_SPEECH
-    description:
-      en: "Waits for the preceding DIALOG speech line to finish before continuing. Written as 'WAIT SPEECH' (two tokens) in vanilla files; the single-token 'WAIT_SPEECH' form from the official docs is accepted too."
   - name: NEWLINE
     description:
-      en: "Skips to the next line."
+      en: "Adds empty lines to the dialog box. A count of zero or less adds none."
     params:
       - position: 0
         type: UInt
         description:
-          en: "Number of lines to skip."
+          en: "Number of lines to add."
+  - name: WAIT
+    description:
+      en: "Waits before the next command. WAIT 0 does not wait. The shipped scripts' 'WAIT SPEECH' is WAIT with the argument 0, which does not wait either."
+    params:
+      - position: 0
+        type: UInt
+        description:
+          en: "Wait duration in milliseconds."
   - name: PAUSE
     description:
-      en: "Turns game pause on (1) or off (0)."
+      en: "Pauses the game (1) or resumes it (0) (inferred). The game tests whether the lowest byte of the value is zero."
     params:
       - position: 0
         type: Boolean
         description:
-          en: "1 = pause, 0 = unpause."
-  - name: IMAGE
+          en: "1 = pause, 0 = resume."
+  - name: LOADCINEMATIC
     description:
-      en: "Shows a still image in the dialog box."
+      en: "Loads a model into the dialog box's image area, with every animation named after it. A file the game cannot load shows nothing."
     params:
       - position: 0
         type: NameReference
         description:
-          en: "Image file name including extension (e.g. Mon_Mothma.tga)."
-  - name: EXTRA_TEXT
+          en: "Path of the model file (an .alo, inferred)."
+  - name: CLEARIMAGE
     description:
-      en: "Marks the remainder of the chapter as expandable 'extra text' in the dialog box."
-  - name: CLEAR_TEXT
-    notes:
-      - kind: Untested
+      en: "Clears the dialog box's image area (inferred)."
+  - name: HIDECINEMATIC
     description:
-      en: "Clears the dialog box text."
-  - name: CLEAR_TEXTCOLOR
-    notes:
-      - kind: Untested
-    description:
-      en: "Resets the text color."
-  - name: FADE_IN
-    notes:
-      - kind: Untested
-    description:
-      en: "Fades the dialog box in."
+      en: "Hides (1) or shows (0) the model LOADCINEMATIC loaded (inferred). ANIM shows it again."
     params:
       - position: 0
-        type: UInt
+        type: Boolean
         description:
-          en: "Fade duration in ticks."
-  - name: FADE_OUT
-    notes:
-      - kind: Untested
+          en: "1 = hide, 0 = show."
+  - name: STOPMOVIE
     description:
-      en: "Fades the dialog box out."
-    params:
-      - position: 0
-        type: UInt
-        description:
-          en: "Fade duration in ticks."
+      en: "Stops the movie playing in the dialog box."
+  - name: WAIT_SPEECH
+    description:
+      en: "Does nothing: the game reads it and plays the next command at once. No dialog command waits for a speech to end."

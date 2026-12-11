@@ -222,17 +222,22 @@ Every value the `type` field accepts. The parser matches them ignoring case. A t
 
 | Type | Description |
 |---|---|
-| `HardwareUInt` | Hardware capability figure (CPU MHz, texture memory MB, fill rate) |
+| `Double` | Number read as a double, unclamped: hardware figures (CPU MHz, texture memory MB, fill rate) |
 | `ShaderVersionHex` | Shader version in hex (`0x0200` = shader model 2.0) |
 | `VendorIdHex` | GPU vendor id in hex (`0x10DE`) |
+| `HexUIntList` | List of hex numbers (GPU device ids); an item that is not hex reads as 0 |
 | `AudioParamInt` | Small audio integer: priority, pitch, pan |
 | `SfxPercentage` | Integer percentage 0-100, for volume and probability |
 | `SfxCount` | Play count or concurrent instances; -1 is unlimited |
 | `Audio3dProviderName` | Quoted 3D audio provider name |
+| `WeatherSfxEventLoop` | Weather, a number, and an SFX event, one sound per value; fewer than three items add nothing |
+| `WeatherSfxEventIntermittent` | Weather, a number, an SFX event, and two more numbers; fewer than five items add nothing |
+| `AmbientSfxEventIntermittent` | A name, an SFX event, and two numbers; fewer than four items add nothing |
+| `SfxEventPerWeatherMap` | Weather and an SFX event, one event per weather; a weather name in another letter case stores nothing |
 
-**Not yet named**
+**Unused**
 
-`Type26`, `Type35`, `Type36`, `Type37` and `Type38` are engine type codes a few tags use - a hardware device id list, and the weather SFX tags - whose shape is not documented yet. `Type11`, `Type24`, `Type25`, `Type44`, `Type46`, `Type49`, `Type51` and `AbilityType` are accepted but no shipped tag uses them.
+`NormalizedDouble`, `StringList`, `IntVector`, `QuadraticCurve`, `FloatPairList`, `Ignored`, `Type44`, and `AbilityType` are accepted but no shipped tag uses them. The game reads and drops an `Ignored` value, and has no reader for `Type44`.
 
 ### `slots`
 
@@ -261,8 +266,8 @@ What a value names. Allowed on any tag and on any slot; omitted, the value names
 | `xmlObject` | A named XML object. `referenceType` is the target type (`Faction`, `SFXEvent`) or an object kind from `kinds.yaml` (`Planet`, `Squadron`), which accepts any object of that kind. On a story event or reward parameter it may also be a reference type from `references.yaml` (`StoryFlag`, `StoryEventName`): a story's own name, not an object |
 | `enum` | A value of the enum named by `enumName`. On a tag whose value is a list, such as `TypeReferenceList`, each token |
 | `localisationKey` | A localisation key (`TEXT_...`) |
-| `modelFile` | An `.alo` model file |
-| `textureFile` | A `.tga` or `.dds` texture; either satisfies a name with the other extension |
+| `modelFile` | An `.alo` model file. The game opens the name as written, then its stem as an `.alo` |
+| `textureFile` | A `.dds`, `.tga`, or `.png` texture. The game opens the name as written, then its stem as a `.dds` |
 | `audioFile` | An audio sample file (`.wav`, `.mp3`) |
 | `mapFile` | A tactical map file (`.ted`) |
 | `boneName` | A bone of the object's model |

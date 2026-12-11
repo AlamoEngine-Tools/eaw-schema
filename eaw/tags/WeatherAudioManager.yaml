@@ -1,13 +1,13 @@
 ﻿tags:
   - tag: Weather_SFXEvent_Loop
-    type: Type35
+    type: WeatherSfxEventLoop
     variantMode: merge
     repeatMode: add
   - tag: Weather_SFXEvent_Intermittent
-    type: Type36
+    type: WeatherSfxEventIntermittent
     variantMode: merge
     repeatMode: add
   - tag: Ambient_SFXEvent_Intermittent
-    type: Type38
+    type: AmbientSfxEventIntermittent
     variantMode: merge
     repeatMode: add
