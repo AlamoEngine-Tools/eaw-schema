@@ -1374,7 +1374,9 @@
     type: Float
   - tag: Damaged_Smoke_Asset_Name
     type: NameReference
-    referenceKind: xmlObject
+    referenceKind: modelFile
+    description:
+      en: "Particle file (.alo) added on the root bone when a hit takes the hull below three quarters or below half of its health."
   - tag: Asteroid_Damage_Hit_Particles
     type: GameObjectTypeReferenceList
     repeatMode: add

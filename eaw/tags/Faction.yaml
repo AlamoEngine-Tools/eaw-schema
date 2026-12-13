@@ -172,8 +172,9 @@
   - tag: Basic_AI
     type: NameReference
     referenceKind: xmlObject
+    referenceType: AIPlayerType
     description:
-      en: "AI behaviour script file for this faction."
+      en: "The AI player this faction is played with, by the name of an AIPlayerType."
   - tag: Can_Win_By_Destroying_Super_Weapon
     type: Boolean
     description:
