@@ -13,7 +13,7 @@ schema/
     kinds.yaml        Object kinds: what makes a game object a planet, a star base, a squadron
     references.yaml   Reference types: the story's own names (flags, event names, branches) a referenceType gives
     tags/*.yaml       125 tag files - one per KeyMapTable from DatabaseMapExport.xml
-    enums/*.yaml      57 enum definition files
+    enums/*.yaml      58 enum definition files
     meta/
       metafiles.yaml  Metafile type mappings (file registries, singletons, etc.)
   foc/                Forces of Corruption schema (work in progress - extends eaw)

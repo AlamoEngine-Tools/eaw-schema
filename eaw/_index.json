@@ -150,6 +150,7 @@
     "enums/BattleResultType.yaml",
     "enums/BehaviorModule.yaml",
     "enums/CollisionClassType.yaml",
+    "enums/CombatModType.yaml",
     "enums/ContainerArrangement.yaml",
     "enums/CorruptionMissionType.yaml",
     "enums/CorruptionType.yaml",
@@ -200,5 +201,5 @@
   "references": [
     "references.yaml"
   ],
-  "baselineHash": "f70b04a13996303696c72aea29d83f5ca26a93202586ae4231f3adfa13fe38d1"
+  "baselineHash": "969fadb3455948c359c3a76fbc3b364e4b8fa25c44e5b5a3051a53d0b360ceb9"
 }

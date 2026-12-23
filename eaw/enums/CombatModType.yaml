@@ -1,0 +1,38 @@
+name: CombatModType
+kind: schemaFixed
+description:
+  en: "The combat modifiers a projectile applies to the enemies it hits, named by Projectile_Combat_Mod. The game reads the first name of the value and ignores letter case. A name it does not know, COMBAT_MOD_NONE included, leaves the projectile without a modifier."
+values:
+  - name: COMBAT_MOD_DEFENSE
+    description:
+      en: "Defense."
+  - name: COMBAT_MOD_DAMAGE
+    description:
+      en: "Damage."
+  - name: COMBAT_MOD_HEALTH
+    description:
+      en: "Health."
+  - name: COMBAT_MOD_SHIELD
+    description:
+      en: "Shield."
+  - name: COMBAT_MOD_ENERGY
+    description:
+      en: "Energy."
+  - name: COMBAT_MOD_SPEED
+    description:
+      en: "Speed."
+  - name: COMBAT_MOD_FIRE_RATE
+    description:
+      en: "Rate of fire."
+  - name: COMBAT_MOD_FOW_REVEAL_RANGE
+    description:
+      en: "Range at which the fog of war is revealed."
+  - name: COMBAT_MOD_FIRE_RANGE
+    description:
+      en: "Weapon range."
+  - name: COMBAT_MOD_ABILITY_RECHARGE_TIME
+    description:
+      en: "Recharge time of special abilities."
+  - name: COMBAT_MOD_TACTICAL_BUILD_TIME
+    description:
+      en: "Build time in tactical battles."

@@ -2832,6 +2832,8 @@
     type: FloatVector4
   - tag: Projectile_Combat_Mod
     type: CombatModType
+    referenceKind: enum
+    enumName: CombatModType
   - tag: Projectile_Combat_Mod_Duration
     type: Float
   - tag: Projectile_Combat_Mod_Value
